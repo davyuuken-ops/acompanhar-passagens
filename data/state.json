@@ -35,28 +35,10 @@
   },
   "runs": [
     {
-      "id": 4,
-      "started_at": "2026-11-30T19:47:09.695621+00:00",
-      "status": "outside_window",
-      "summary": "Ida e volta completas ainda fora das janelas das companhias avaliadas. Primeira abertura estimada: 2026-12-19. Nenhuma consulta de preço foi executada; isto não comprova indisponibilidade de voos."
-    },
-    {
-      "id": 3,
-      "started_at": "2026-11-30T19:46:08.296587+00:00",
-      "status": "outside_window",
-      "summary": "Ida e volta completas ainda fora das janelas das companhias avaliadas. Primeira abertura estimada: 2026-12-19. Nenhuma consulta de preço foi executada; isto não comprova indisponibilidade de voos."
-    },
-    {
-      "id": 2,
-      "started_at": "2026-11-30T19:45:08.415120+00:00",
-      "status": "outside_window",
-      "summary": "Ida e volta completas ainda fora das janelas das companhias avaliadas. Primeira abertura estimada: 2026-12-19. Nenhuma consulta de preço foi executada; isto não comprova indisponibilidade de voos."
-    },
-    {
       "id": 1,
-      "started_at": "2026-11-30T19:33:54.775072+00:00",
+      "started_at": "2026-11-30T19:50:28.370303+00:00",
       "status": "outside_window",
-      "summary": "Pesquisa de fontes oficiais em 30/11/2026: retornos de 14-16/12/2027 fora dos limites publicados de 355-360 dias (Emirates 328). Nenhuma cotacao completa obtida. Automacao diaria agendada; primeira execucao ainda pendente."
+      "summary": "Ida e volta completas ainda fora das janelas das companhias avaliadas. Primeira abertura estimada: 2026-12-19. Nenhuma consulta de preço foi executada; isto não comprova indisponibilidade de voos."
     }
   ],
   "offers": [],
@@ -119,12 +101,12 @@
   },
   "monitor_status": "Aguardando abertura de inventário",
   "message": "A execução ocorre no GitHub Actions e este painel mostra o último estado persistido. Janelas de venda são estimativas; ofertas e alertas dependem de coleta real verificável. Nenhuma notificação externa é enviada por este módulo.",
-  "generated_at": "2026-11-30T19:47:09.700173+00:00",
+  "generated_at": "2026-11-30T19:50:28.371216+00:00",
   "github": {
-    "repository": null,
-    "repository_url": null,
-    "actions_url": null,
-    "run_url": null,
+    "repository": "davyuuken-ops/acompanhar-passagens",
+    "repository_url": "https://github.com/davyuuken-ops/acompanhar-passagens",
+    "actions_url": "https://github.com/davyuuken-ops/acompanhar-passagens/actions",
+    "run_url": "https://github.com/davyuuken-ops/acompanhar-passagens/actions/runs/46499580745",
     "project_url": "https://github.com/users/davyuuken-ops/projects/1/views/1"
   },
   "booking_windows": [
