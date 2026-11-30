@@ -1,6 +1,8 @@
 name: Monitor e painel de passagens
 
 on:
+  issues:
+    types: [opened]
   schedule:
     - cron: '17 12 * * *'
   workflow_dispatch:
@@ -11,12 +13,12 @@ on:
       - 'web/**'
       - 'scripts/**'
       - 'config/monitor.json'
-      - 'config/tasks.json'
       - 'tests/**'
       - '.github/workflows/monitor.yml'
 
 concurrency:
-  group: monitor-production
+  group: ${{ (github.event_name != 'issues' || (github.actor == github.repository_owner && startsWith(github.event.issue.title, '[Pesquisa de passagens]'))) && 'monitor-production' || format('ignored-{0}', github.run_id) }}
+  queue: max
   cancel-in-progress: false
 
 permissions:
@@ -24,6 +26,7 @@ permissions:
 
 jobs:
   monitor:
+    if: github.event_name != 'issues' || (github.actor == github.repository_owner && github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, '[Pesquisa de passagens]'))
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     permissions:
@@ -37,17 +40,29 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
+      - name: Validar pedido de pesquisa
+        id: request
+        if: github.event_name == 'issues'
+        run: python -m monitor.search_requests
       - name: Testar regras e persistência
-        run: python -m unittest discover -s tests -v
+        run: |
+          python -m unittest discover -s tests -v
+          node --test tests/test_search_ui.cjs
       - name: Verificar fontes e atualizar histórico
         id: check
         continue-on-error: true
         env:
           SERPAPI_API_KEY: ${{ secrets.SERPAPI_API_KEY }}
           SERPAPI_PRICE_BASIS: ${{ vars.SERPAPI_PRICE_BASIS }}
-        run: python -m monitor.github_run
+          ISSUE_NUMBER: ${{ steps.request.outputs.issue_number }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "issues" ]; then
+            python -m monitor.github_run --request-config data/request-config.json --issue-number "$ISSUE_NUMBER"
+          else
+            python -m monitor.github_run
+          fi
       - name: Preparar aplicação web
-        run: python scripts/build_web.py
+        run: python scripts/build_web.py --output "$RUNNER_TEMP/painel"
       - name: Persistir histórico no repositório
         run: |
           git config user.name 'github-actions[bot]'
@@ -63,13 +78,13 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: painel-passagens
-          path: output/
+          path: ${{ runner.temp }}/painel
           retention-days: 14
       - name: Preparar artefato de publicação
         if: vars.PAGES_ENABLED == 'true'
         uses: actions/upload-pages-artifact@v4
         with:
-          path: output/
+          path: ${{ runner.temp }}/painel
       - name: Marcar painel pronto
         id: package
         run: echo 'ready=true' >> "$GITHUB_OUTPUT"
