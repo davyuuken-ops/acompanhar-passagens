@@ -1,0 +1,16 @@
+{
+  "departure_dates": ["2027-11-22", "2027-11-23", "2027-11-24"],
+  "trip_days": 22,
+  "adults": 2,
+  "target_per_person": 7200,
+  "currency": "BRL",
+  "drop_threshold_percent": 10,
+  "timezone": "America/Sao_Paulo",
+  "origin_airports": ["GRU", "CGH", "VCP"],
+  "destination_airports": ["HND", "NRT", "KIX"],
+  "cabin": "economy",
+  "excluded_countries": ["US"],
+  "comparison_months": ["2027-09", "2027-10", "2027-11"],
+  "comparison_only": "Datas anteriores a 22/11/2027 não geram alertas de compra.",
+  "duration_convention": "A volta decola do Japão 22 dias após a data da ida; o pouso no Brasil pode ser no dia seguinte."
+}

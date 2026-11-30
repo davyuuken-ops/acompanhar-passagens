@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.env
+.env.*
+config/automation.json
+output/
+*.zip
+*.tar.gz
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm

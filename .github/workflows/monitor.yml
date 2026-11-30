@@ -1,0 +1,103 @@
+name: Monitor e painel de passagens
+
+on:
+  schedule:
+    - cron: '17 12 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'monitor/**'
+      - 'web/**'
+      - 'scripts/**'
+      - 'config/monitor.json'
+      - 'config/tasks.json'
+      - 'tests/**'
+      - '.github/workflows/monitor.yml'
+
+concurrency:
+  group: monitor-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  monitor:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    outputs:
+      ready: ${{ steps.package.outputs.ready }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Testar regras e persistência
+        run: python -m unittest discover -s tests -v
+      - name: Verificar fontes e atualizar histórico
+        id: check
+        continue-on-error: true
+        env:
+          SERPAPI_API_KEY: ${{ secrets.SERPAPI_API_KEY }}
+          SERPAPI_PRICE_BASIS: ${{ vars.SERPAPI_PRICE_BASIS }}
+        run: python -m monitor.github_run
+      - name: Preparar aplicação web
+        run: python scripts/build_web.py
+      - name: Persistir histórico no repositório
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/history.sqlite3 data/state.json
+          if [ -f data/provider-state.json ]; then git add data/provider-state.json; fi
+          if ! git diff --cached --quiet; then
+            git commit -m 'Atualiza histórico e estado do monitor [skip ci]'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+      - name: Guardar painel para inspeção
+        uses: actions/upload-artifact@v4
+        with:
+          name: painel-passagens
+          path: output/
+          retention-days: 14
+      - name: Preparar artefato de publicação
+        if: vars.PAGES_ENABLED == 'true'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: output/
+      - name: Marcar painel pronto
+        id: package
+        run: echo 'ready=true' >> "$GITHUB_OUTPUT"
+      - name: Exibir resultado da consulta
+        env:
+          CHECK_OUTCOME: ${{ steps.check.outcome }}
+        run: |
+          python -c "import json; s=json.load(open('data/state.json')); print(s.get('monitor_status')); print(s.get('message'))"
+          if [ "$CHECK_OUTCOME" != 'success' ]; then
+            echo 'A fonte não concluiu a consulta. O painel e o histórico registram o bloqueio.'
+            exit 1
+          fi
+
+  deploy:
+    if: ${{ always() && needs.monitor.outputs.ready == 'true' && vars.PAGES_ENABLED == 'true' }}
+    needs: monitor
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Configurar publicação
+        uses: actions/configure-pages@v5
+      - name: Publicar o painel
+        id: deployment
+        uses: actions/deploy-pages@v4

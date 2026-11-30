@@ -1,0 +1,225 @@
+{
+  "config": {
+    "origin_airports": [
+      "GRU",
+      "CGH",
+      "VCP"
+    ],
+    "destination_airports": [
+      "HND",
+      "NRT",
+      "KIX"
+    ],
+    "departure_dates": [
+      "2027-11-22",
+      "2027-11-23",
+      "2027-11-24"
+    ],
+    "trip_days": 22,
+    "adults": 2,
+    "cabin": "economy",
+    "target_per_person": 7200,
+    "currency": "BRL",
+    "drop_threshold_percent": 10,
+    "timezone": "America/Sao_Paulo",
+    "excluded_countries": [
+      "US"
+    ],
+    "comparison_months": [
+      "2027-09",
+      "2027-10",
+      "2027-11"
+    ],
+    "comparison_only": "Datas anteriores a 22/11/2027 não geram alertas de compra.",
+    "duration_convention": "A volta decola do Japão 22 dias após a data da ida; o pouso no Brasil pode ser no dia seguinte."
+  },
+  "runs": [
+    {
+      "id": 4,
+      "started_at": "2026-11-30T19:47:09.695621+00:00",
+      "status": "outside_window",
+      "summary": "Ida e volta completas ainda fora das janelas das companhias avaliadas. Primeira abertura estimada: 2026-12-19. Nenhuma consulta de preço foi executada; isto não comprova indisponibilidade de voos."
+    },
+    {
+      "id": 3,
+      "started_at": "2026-11-30T19:46:08.296587+00:00",
+      "status": "outside_window",
+      "summary": "Ida e volta completas ainda fora das janelas das companhias avaliadas. Primeira abertura estimada: 2026-12-19. Nenhuma consulta de preço foi executada; isto não comprova indisponibilidade de voos."
+    },
+    {
+      "id": 2,
+      "started_at": "2026-11-30T19:45:08.415120+00:00",
+      "status": "outside_window",
+      "summary": "Ida e volta completas ainda fora das janelas das companhias avaliadas. Primeira abertura estimada: 2026-12-19. Nenhuma consulta de preço foi executada; isto não comprova indisponibilidade de voos."
+    },
+    {
+      "id": 1,
+      "started_at": "2026-11-30T19:33:54.775072+00:00",
+      "status": "outside_window",
+      "summary": "Pesquisa de fontes oficiais em 30/11/2026: retornos de 14-16/12/2027 fora dos limites publicados de 355-360 dias (Emirates 328). Nenhuma cotacao completa obtida. Automacao diaria agendada; primeira execucao ainda pendente."
+    }
+  ],
+  "offers": [],
+  "alerts": [],
+  "tasks": [
+    {
+      "code": "T01",
+      "title": "Consolidar regras da viagem e meta de preço",
+      "status": "Done",
+      "url": "https://github.com/users/davyuuken-ops/projects/1?pane=issue&itemId=323707815"
+    },
+    {
+      "code": "T02",
+      "title": "Validar fonte de preços e disponibilidade das datas",
+      "status": "In review",
+      "url": "https://github.com/users/davyuuken-ops/projects/1?pane=issue&itemId=323708127"
+    },
+    {
+      "code": "T03",
+      "title": "Configurar buscas para 2 pessoas e 22 dias no Japão",
+      "status": "Done",
+      "url": "https://github.com/users/davyuuken-ops/projects/1?pane=issue&itemId=323708196"
+    },
+    {
+      "code": "T04",
+      "title": "Filtrar conexões e validar itinerários elegíveis",
+      "status": "In review",
+      "url": "https://github.com/users/davyuuken-ops/projects/1?pane=issue&itemId=323708285"
+    },
+    {
+      "code": "T05",
+      "title": "Registrar histórico e comparar preços das ofertas",
+      "status": "Done",
+      "url": "https://github.com/users/davyuuken-ops/projects/1?pane=issue&itemId=323708879"
+    },
+    {
+      "code": "T06",
+      "title": "Configurar alertas de preço-alvo e quedas relevantes",
+      "status": "In review",
+      "url": "https://github.com/users/davyuuken-ops/projects/1?pane=issue&itemId=323709439"
+    },
+    {
+      "code": "T07",
+      "title": "Agendar monitoramento recorrente e tratar falhas",
+      "status": "In review",
+      "url": "https://github.com/users/davyuuken-ops/projects/1?pane=issue&itemId=323709515"
+    },
+    {
+      "code": "T08",
+      "title": "Validar fluxo completo e registrar primeira execução",
+      "status": "In review",
+      "url": "https://github.com/users/davyuuken-ops/projects/1?pane=issue&itemId=323709591"
+    }
+  ],
+  "automation": {
+    "provider": "GitHub Actions",
+    "is_enabled": null,
+    "display_schedule": "Conforme workflow do repositório",
+    "timezone": "America/Sao_Paulo"
+  },
+  "monitor_status": "Aguardando abertura de inventário",
+  "message": "A execução ocorre no GitHub Actions e este painel mostra o último estado persistido. Janelas de venda são estimativas; ofertas e alertas dependem de coleta real verificável. Nenhuma notificação externa é enviada por este módulo.",
+  "generated_at": "2026-11-30T19:47:09.700173+00:00",
+  "github": {
+    "repository": null,
+    "repository_url": null,
+    "actions_url": null,
+    "run_url": null,
+    "project_url": "https://github.com/users/davyuuken-ops/projects/1/views/1"
+  },
+  "booking_windows": [
+    {
+      "airline": "British Airways",
+      "horizon_days": 355,
+      "departure_date": "2027-11-22",
+      "return_date": "2027-12-14",
+      "earliest_round_trip_search": "2026-12-24",
+      "within_window": false,
+      "days_until_window": 24
+    },
+    {
+      "airline": "Qatar Airways",
+      "horizon_days": 360,
+      "departure_date": "2027-11-22",
+      "return_date": "2027-12-14",
+      "earliest_round_trip_search": "2026-12-19",
+      "within_window": false,
+      "days_until_window": 19
+    },
+    {
+      "airline": "Emirates",
+      "horizon_days": 328,
+      "departure_date": "2027-11-22",
+      "return_date": "2027-12-14",
+      "earliest_round_trip_search": "2027-01-20",
+      "within_window": false,
+      "days_until_window": 51
+    },
+    {
+      "airline": "British Airways",
+      "horizon_days": 355,
+      "departure_date": "2027-11-23",
+      "return_date": "2027-12-15",
+      "earliest_round_trip_search": "2026-12-25",
+      "within_window": false,
+      "days_until_window": 25
+    },
+    {
+      "airline": "Qatar Airways",
+      "horizon_days": 360,
+      "departure_date": "2027-11-23",
+      "return_date": "2027-12-15",
+      "earliest_round_trip_search": "2026-12-20",
+      "within_window": false,
+      "days_until_window": 20
+    },
+    {
+      "airline": "Emirates",
+      "horizon_days": 328,
+      "departure_date": "2027-11-23",
+      "return_date": "2027-12-15",
+      "earliest_round_trip_search": "2027-01-21",
+      "within_window": false,
+      "days_until_window": 52
+    },
+    {
+      "airline": "British Airways",
+      "horizon_days": 355,
+      "departure_date": "2027-11-24",
+      "return_date": "2027-12-16",
+      "earliest_round_trip_search": "2026-12-26",
+      "within_window": false,
+      "days_until_window": 26
+    },
+    {
+      "airline": "Qatar Airways",
+      "horizon_days": 360,
+      "departure_date": "2027-11-24",
+      "return_date": "2027-12-16",
+      "earliest_round_trip_search": "2026-12-21",
+      "within_window": false,
+      "days_until_window": 21
+    },
+    {
+      "airline": "Emirates",
+      "horizon_days": 328,
+      "departure_date": "2027-11-24",
+      "return_date": "2027-12-16",
+      "earliest_round_trip_search": "2027-01-22",
+      "within_window": false,
+      "days_until_window": 53
+    }
+  ],
+  "booking_window_note": "Estimativas pelas janelas publicadas; estar na janela não confirma inventário nem preço.",
+  "collector_configured": false,
+  "provider": {
+    "status": "not_configured",
+    "summary": "A coleta de preços requer chave da fonte e confirmação da base de preço; a janela de venda é verificada sem chamadas pagas."
+  },
+  "candidates": [],
+  "execution": {
+    "status": "outside_window",
+    "exit_code": 0,
+    "summary": "Ida e volta completas ainda fora das janelas das companhias avaliadas. Primeira abertura estimada: 2026-12-19. Nenhuma consulta de preço foi executada; isto não comprova indisponibilidade de voos."
+  }
+}

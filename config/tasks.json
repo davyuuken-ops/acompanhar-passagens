@@ -1,0 +1,50 @@
+[
+  {
+    "code": "T01",
+    "title": "Consolidar regras da viagem e meta de preço",
+    "status": "Done",
+    "url": "https://github.com/users/davyuuken-ops/projects/1?pane=issue&itemId=323707815"
+  },
+  {
+    "code": "T02",
+    "title": "Validar fonte de preços e disponibilidade das datas",
+    "status": "In review",
+    "url": "https://github.com/users/davyuuken-ops/projects/1?pane=issue&itemId=323708127"
+  },
+  {
+    "code": "T03",
+    "title": "Configurar buscas para 2 pessoas e 22 dias no Japão",
+    "status": "Done",
+    "url": "https://github.com/users/davyuuken-ops/projects/1?pane=issue&itemId=323708196"
+  },
+  {
+    "code": "T04",
+    "title": "Filtrar conexões e validar itinerários elegíveis",
+    "status": "In review",
+    "url": "https://github.com/users/davyuuken-ops/projects/1?pane=issue&itemId=323708285"
+  },
+  {
+    "code": "T05",
+    "title": "Registrar histórico e comparar preços das ofertas",
+    "status": "Done",
+    "url": "https://github.com/users/davyuuken-ops/projects/1?pane=issue&itemId=323708879"
+  },
+  {
+    "code": "T06",
+    "title": "Configurar alertas de preço-alvo e quedas relevantes",
+    "status": "In review",
+    "url": "https://github.com/users/davyuuken-ops/projects/1?pane=issue&itemId=323709439"
+  },
+  {
+    "code": "T07",
+    "title": "Agendar monitoramento recorrente e tratar falhas",
+    "status": "In review",
+    "url": "https://github.com/users/davyuuken-ops/projects/1?pane=issue&itemId=323709515"
+  },
+  {
+    "code": "T08",
+    "title": "Validar fluxo completo e registrar primeira execução",
+    "status": "In review",
+    "url": "https://github.com/users/davyuuken-ops/projects/1?pane=issue&itemId=323709591"
+  }
+]
