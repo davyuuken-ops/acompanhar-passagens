@@ -35,6 +35,12 @@
   },
   "runs": [
     {
+      "id": 3,
+      "started_at": "2026-12-02T10:52:55.353829+00:00",
+      "status": "outside_window",
+      "summary": "Ida e volta completas ainda fora das janelas das companhias avaliadas. Primeira abertura estimada: 2026-12-19. Nenhuma consulta de preço foi executada; isto não comprova indisponibilidade de voos."
+    },
+    {
       "id": 2,
       "started_at": "2026-11-30T20:01:22.777162+00:00",
       "status": "outside_window",
@@ -107,12 +113,12 @@
   },
   "monitor_status": "Aguardando abertura de inventário",
   "message": "A execução ocorre no GitHub Actions e este painel mostra o último estado persistido. Janelas de venda são estimativas; ofertas e alertas dependem de coleta real verificável. Nenhuma notificação externa é enviada por este módulo.",
-  "generated_at": "2026-11-30T20:01:22.778777+00:00",
+  "generated_at": "2026-12-02T10:52:55.355251+00:00",
   "github": {
     "repository": "davyuuken-ops/acompanhar-passagens",
     "repository_url": "https://github.com/davyuuken-ops/acompanhar-passagens",
     "actions_url": "https://github.com/davyuuken-ops/acompanhar-passagens/actions",
-    "run_url": "https://github.com/davyuuken-ops/acompanhar-passagens/actions/runs/46501527529",
+    "run_url": "https://github.com/davyuuken-ops/acompanhar-passagens/actions/runs/46865585988",
     "project_url": "https://github.com/users/davyuuken-ops/projects/1/views/1"
   },
   "booking_windows": [
@@ -123,7 +129,7 @@
       "return_date": "2027-12-14",
       "earliest_round_trip_search": "2026-12-24",
       "within_window": false,
-      "days_until_window": 24
+      "days_until_window": 22
     },
     {
       "airline": "Qatar Airways",
@@ -132,7 +138,7 @@
       "return_date": "2027-12-14",
       "earliest_round_trip_search": "2026-12-19",
       "within_window": false,
-      "days_until_window": 19
+      "days_until_window": 17
     },
     {
       "airline": "Emirates",
@@ -141,7 +147,7 @@
       "return_date": "2027-12-14",
       "earliest_round_trip_search": "2027-01-20",
       "within_window": false,
-      "days_until_window": 51
+      "days_until_window": 49
     },
     {
       "airline": "British Airways",
@@ -150,7 +156,7 @@
       "return_date": "2027-12-15",
       "earliest_round_trip_search": "2026-12-25",
       "within_window": false,
-      "days_until_window": 25
+      "days_until_window": 23
     },
     {
       "airline": "Qatar Airways",
@@ -159,7 +165,7 @@
       "return_date": "2027-12-15",
       "earliest_round_trip_search": "2026-12-20",
       "within_window": false,
-      "days_until_window": 20
+      "days_until_window": 18
     },
     {
       "airline": "Emirates",
@@ -168,7 +174,7 @@
       "return_date": "2027-12-15",
       "earliest_round_trip_search": "2027-01-21",
       "within_window": false,
-      "days_until_window": 52
+      "days_until_window": 50
     },
     {
       "airline": "British Airways",
@@ -177,7 +183,7 @@
       "return_date": "2027-12-16",
       "earliest_round_trip_search": "2026-12-26",
       "within_window": false,
-      "days_until_window": 26
+      "days_until_window": 24
     },
     {
       "airline": "Qatar Airways",
@@ -186,7 +192,7 @@
       "return_date": "2027-12-16",
       "earliest_round_trip_search": "2026-12-21",
       "within_window": false,
-      "days_until_window": 21
+      "days_until_window": 19
     },
     {
       "airline": "Emirates",
@@ -195,7 +201,7 @@
       "return_date": "2027-12-16",
       "earliest_round_trip_search": "2027-01-22",
       "within_window": false,
-      "days_until_window": 53
+      "days_until_window": 51
     }
   ],
   "booking_window_note": "Estimativas pelas janelas publicadas; estar na janela não confirma inventário nem preço.",
