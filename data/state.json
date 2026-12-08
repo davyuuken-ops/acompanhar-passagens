@@ -35,6 +35,12 @@
   },
   "runs": [
     {
+      "id": 9,
+      "started_at": "2026-12-08T23:32:45.667371+00:00",
+      "status": "outside_window",
+      "summary": "Ida e volta completas ainda fora das janelas das companhias avaliadas. Primeira abertura estimada: 2026-12-19. Nenhuma consulta de preço foi executada; isto não comprova indisponibilidade de voos."
+    },
+    {
       "id": 8,
       "started_at": "2026-12-08T01:59:14.039681+00:00",
       "status": "outside_window",
@@ -143,12 +149,12 @@
   },
   "monitor_status": "Aguardando abertura de inventário",
   "message": "A execução ocorre no GitHub Actions e este painel mostra o último estado persistido. Janelas de venda são estimativas; ofertas e alertas dependem de coleta real verificável. Nenhuma notificação externa é enviada por este módulo.",
-  "generated_at": "2026-12-08T01:59:14.040943+00:00",
+  "generated_at": "2026-12-08T23:32:45.669056+00:00",
   "github": {
     "repository": "davyuuken-ops/acompanhar-passagens",
     "repository_url": "https://github.com/davyuuken-ops/acompanhar-passagens",
     "actions_url": "https://github.com/davyuuken-ops/acompanhar-passagens/actions",
-    "run_url": "https://github.com/davyuuken-ops/acompanhar-passagens/actions/runs/47967070965",
+    "run_url": "https://github.com/davyuuken-ops/acompanhar-passagens/actions/runs/48187685454",
     "project_url": "https://github.com/users/davyuuken-ops/projects/1/views/1"
   },
   "booking_windows": [
